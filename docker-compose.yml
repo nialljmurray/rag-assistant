@@ -1,0 +1,11 @@
+services:
+  rag-assistant:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ${PDF_DIR:-./data}:/app/data    # Override with: PDF_DIR=/your/path docker compose up
+      - ./vectorstore:/app/vectorstore # FAISS index persists between restarts
+    env_file:
+      - .env
+    restart: unless-stopped
